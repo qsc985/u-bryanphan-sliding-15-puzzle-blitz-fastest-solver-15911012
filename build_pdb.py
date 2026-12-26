@@ -146,10 +146,11 @@ def main():
     # which matters because main.py unpacks the tables on every run.
     blob = lzma.compress(b"".join(sets), preset=6)
     text = base64.b64encode(blob).decode("ascii")
-    lines = [text[i:i + 100] for i in range(0, len(text), 100)]
     out_path = os.path.join(here, "pdb.txt")
+    # One single base64 line: main.py base64-decodes the whole file, so
+    # wrapping is unnecessary and only bloats the file with newlines.
     with open(out_path, "w", encoding="ascii", newline="\n") as fh:
-        fh.write("\n".join(lines) + "\n")
+        fh.write(text + "\n")
     print("wrote", out_path, os.path.getsize(out_path), "bytes")
 
 
